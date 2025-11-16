@@ -1,21 +1,30 @@
 {
-  "name": "tateti-random",
+  "name": "roman-converter-api",
   "version": "1.0.0",
-  "main": "tateti-random.js",
+  "description": "Convertidor de números Arábigos a Romanos y viceversa.",
+  "main": "api/index.js",
   "scripts": {
-    "start": "node tateti-random.js",
-    "test": "jest"
+    "start": "node api/index.js",
+    "dev": "nodemon api/index.js",
+    "test": "jest --coverage"
   },
   "dependencies": {
-    "express": "^4.18.2"
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
   },
   "devDependencies": {
-    "jest": "^29.7.0"
+    "jest": "^29.7.0",
+    "node-fetch": "^2.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^7.0.0"
   },
   "jest": {
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      "/.vercel/"
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/test"
     ]
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

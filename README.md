@@ -1,56 +1,164 @@
-﻿# Tateti Random
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/gJA-GD-V)
 
-API sencilla en Node.js que devuelve un movimiento aleatorio para un tablero de ta-te-ti.
+# Convertidor de Números Romanos (Full-Stack)
 
-## Requisitos previos
-- Node.js 18 o superior.
-- Cuenta en Vercel con un proyecto (puede ser creado desde el dashboard o con el comando vercel link).
-- Acceso de administrador al repositorio en GitHub para crear *secrets*.
+Aplicación **Full Stack** que permite la conversión **bidireccional** entre números **arábigos ↔ romanos**, mediante una **API RESTful** y una interfaz web simple.
+El proyecto incluye **tests automatizados con Jest**, **CI/CD con GitHub Actions** y **despliegue en Vercel**.
 
-## Instalacion local
-1. Clonar el repositorio y situarse en la raiz.
-2. Instalar las dependencias con `npm install`.
-3. Ejecutar la bateria de pruebas con `npm test`.
-4. Levantar el servidor local con `npm start` y consumir el endpoint `GET /move?board=[...]`.
+---
 
-## Despliegue continuo en Vercel
-Cada *push* a la rama `main` ejecuta el flujo definido en `.github/workflows/deploy-vercel.yml`. Este flujo instala dependencias, corre las pruebas y despliega en Vercel usando la CLI oficial. Para que funcione, sigue estos pasos una sola vez:
+## Estado y despliegue
 
-### 1. Autenticarse y vincular el proyecto en Vercel
-```bash
-npm install --global vercel    (este paso instala vecel en tu máquina)
-vercel login  (este paso pide que hagas ENTER. Con eso te abre un browser y espera a que lo autorices)
-vercel link
+| Componente                   | Estado               | URL                                                                                                  |
+| :--------------------------- | :------------------- | :--------------------------------------------------------------------------------------------------- |
+| **API (Backend)**            |  Activa y funcional | [https://romas-kappa.vercel.app/api/a2r?arabic=42](https://romas-kappa.vercel.app/api/a2r?arabic=42) |
+| **Interfaz Web (Frontend)**  |  Online             | [https://romas-kappa.vercel.app](https://romas-kappa.vercel.app)                                     |
+| **Tests automáticos (Jest)** |  100% Pasados       | Cobertura: 95% líneas                                                                                |
+
+El despliegue está **automatizado mediante GitHub Actions**, ejecutando pruebas unitarias (`npm test`) antes de enviar el build final a **Vercel**.
+Cada *push* o *merge* en la rama `main` activa el flujo CI/CD completo.
+
+---
+
+## Descripción técnica
+
+### Arquitectura general
+
+* **Backend:** Implementado en **Node.js (v18+)** con **Express.js**.
+* **Frontend:** HTML5 + CSS3 + JavaScript vanilla.
+* **Ejecución:**
+
+  * Localmente mediante `npm run dev`
+  * En producción mediante *Serverless Functions* de **Vercel**.
+
+### Funcionalidad principal
+
+El servidor ofrece endpoints REST que permiten:
+
+1. Convertir números **arábigos → romanos**.
+2. Convertir números **romanos → arábigos**.
+3. Validar entradas, manejar errores y devolver respuestas en formato **JSON**.
+
+---
+
+## Endpoints de la API
+
+> **Los endpoints están disponibles tanto con prefijo `/api` como sin él.**
+> Por ejemplo, `/api/a2r` y `/a2r` funcionan de igual manera, tanto localmente como en Vercel.
+
+| Método    | Endpoint                   | Descripción                                                    | Parámetros                                  | Ejemplo               |
+| :-------- | :------------------------- | :------------------------------------------------------------- | :------------------------------------------ | :-------------------- |
+| **GET**   | `/api/a2r`                 | Convierte de arábigo a romano                                  | `arabic` (int)                              | `/api/a2r?arabic=42`  |
+| **GET**   | `/api/r2a`                 | Convierte de romano a arábigo                                  | `roman` (string)                            | `/api/r2a?roman=XLII` |
+| **POST**  | `/api/convert`             | Conversión automática detectando tipo de input                 | `{ "input": "42" }` o `{ "input": "XLII" }` |                       |
+| **Alias** | `/a2r`, `/r2a`, `/convert` | Versiones sin `/api` para compatibilidad con navegador directo | Idénticos                                   | `/a2r?arabic=42`      |
+
+---
+
+### Ejemplos de respuesta
+
+```json
+// GET /api/a2r?arabic=42
+{ "roman": "XLII" }
+
+// GET /api/r2a?roman=XLII
+{ "arabic": 42 }
+
+// POST /api/convert { "input": "XLII" }
+{ "original": "XLII", "resultado": 42, "tipo": "romano_a_arábigo" }
 ```
-El comando `vercel link` crea la carpeta `.vercel/` (no la subas al repositorio) con el archivo `project.json` que contiene `orgId` y `projectId`.
 
-### 2. Crear un token de acceso
-Genera un token permanente con `vercel tokens create tateti-ci` o desde el dashboard (Account Settings > Tokens). 
-Yo lo creé con scope completo, y sin expirar. Lo guardé en un archivo .private que no se sube al git
-Guarda el valor; solo se muestra una vez.
+---
 
-### 3. Configurar *GitHub Secrets*
-En GitHub entra a **Settings > Secrets and variables > Actions** y agrega los siguientes secretos:
-- `VERCEL_TOKEN`: el token generado en el paso anterior.
-- `VERCEL_ORG_ID`: valor `orgId` del archivo `.vercel/project.json`.
-- `VERCEL_PROJECT_ID`: valor `projectId` del archivo `.vercel/project.json`.
+## Testing (Jest)
 
-Si tu aplicacion necesita variables de entorno, definalas en Vercel (`vercel env add` o desde el dashboard) o agrega pasos adicionales en el workflow.
+El proyecto incluye **tests unitarios y de integración** realizados con **Jest** y **Supertest**, cubriendo:
 
-### 4. Disparar el workflow a mano (no debería hacer falta con GitHub Actions)
-Con los secretos configurados, haz *push* a `main`. GitHub Actions ejecuta:
-1. `npm ci`
-2. `npm test`
-3. `npx vercel pull --yes --environment=production`
-4. `npx vercel build --prod`
-5. `npx vercel deploy --prebuilt --prod`
+* Conversión arábigo → romano
+* Conversión romano → arábigo
+* Casos borde (números fuera de rango, errores de formato)
+* Endpoints locales (`localhost`) y desplegados en **Vercel**
 
-Al finalizar vas a ver la URL de despliegue en la pestana **Actions** del repositorio y en el dashboard de Vercel.
+### Ejecución de pruebas
 
-## Personalizacion
-- Para desplegar desde otra rama, cambia la seccion `on.push.branches` del workflow.
-- Si deseas saltar las pruebas antes de desplegar, elimina el paso "Run tests" en el YAML.
+```bash
+npm test
+```
 
-## Scripts utiles
-- `npm start`: inicia el servidor.
-- `npm test`: ejecuta Jest.
+**Resultado actual:**
+
+```
+Tests:       17 passed, 17 total
+Coverage:    95% líneas, 87% ramas
+```
+
+---
+
+## Ejecución local
+
+1. **Clonar el repositorio**
+
+   ```bash
+   git clone https://github.com/Despliegue-I-2025/numeros-romanos-IG4141.git
+   cd numeros-romanos-IG4141
+   ```
+
+2. **Instalar dependencias**
+
+   ```bash
+   npm install
+   ```
+
+3. **Ejecutar en modo desarrollo**
+
+   ```bash
+   npm run dev
+   ```
+
+   El servidor quedará disponible en:
+    [http://localhost:3000](http://localhost:3000)
+
+4. **Probar endpoints localmente**
+
+   ```
+   http://localhost:3000/a2r?arabic=42
+   http://localhost:3000/r2a?roman=XLII
+   http://localhost:3000/api/convert
+   ```
+
+---
+
+##  Despliegue en Vercel
+
+* El proyecto se despliega automáticamente desde GitHub.
+* **Build Command:** `npm install && npm test`
+* **Output Directory:** `/public`
+* **Serverless Functions:** alojadas en `/api`
+
+La configuración está definida en:
+
+* `vercel.json` (rutas y funciones serverless)
+* `.github/workflows/main.yml` (flujo CI/CD automático)
+
+---
+
+## Particularidades técnicas
+
+* Implementación modular: `converter.js` maneja la lógica pura, `index.js` gestiona las rutas Express.
+* Compatible con Node 18+.
+* Tests verifican **entorno local y remoto (Vercel)**.
+* Soporte doble de rutas (`/api/...` y `/...`) para máxima compatibilidad en clientes y navegadores.
+
+---
+
+## Autor
+
+**Nombre:** Ivo Giuliano Cappetto
+
+
+**Repositorio:** [https://github.com/Despliegue-I-2025/numeros-romanos-IG4141](https://github.com/Despliegue-I-2025/numeros-romanos-IG4141)
+
+
+**Deploy:** [https://romas-kappa.vercel.app](https://romas-kappa.vercel.app)
+
+---
