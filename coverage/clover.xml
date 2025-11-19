@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1763589132579" clover="3.2.0">
+  <project timestamp="1763589132579" name="All files">
+    <metrics statements="24" coveredstatements="23" conditionals="13" coveredconditionals="12" methods="2" coveredmethods="2" elements="39" coveredelements="37" complexity="0" loc="24" ncloc="24" packages="1" files="1" classes="1"/>
+    <file name="romanos.js" path="C:\Users\marce\Documents\estudios\1er AÑO - 2do Cuatrimestre\arquitectura y diseño del despliegue - copia\NumerosRomanos\numeros-romanos-aariadnavs\romanos.js">
+      <metrics statements="24" coveredstatements="23" conditionals="13" coveredconditionals="12" methods="2" coveredmethods="2"/>
+      <line num="2" count="1" type="stmt"/>
+      <line num="14" count="6" type="cond" truecount="3" falsecount="1"/>
+      <line num="15" count="0" type="stmt"/>
+      <line num="18" count="6" type="stmt"/>
+      <line num="20" count="6" type="stmt"/>
+      <line num="21" count="6" type="stmt"/>
+      <line num="23" count="6" type="stmt"/>
+      <line num="24" count="17" type="stmt"/>
+      <line num="25" count="17" type="cond" truecount="2" falsecount="0"/>
+      <line num="27" count="16" type="cond" truecount="2" falsecount="0"/>
+      <line num="28" count="4" type="stmt"/>
+      <line num="30" count="12" type="stmt"/>
+      <line num="31" count="12" type="stmt"/>
+      <line num="35" count="5" type="stmt"/>
+      <line num="40" count="7" type="cond" truecount="5" falsecount="0"/>
+      <line num="41" count="3" type="stmt"/>
+      <line num="44" count="4" type="stmt"/>
+      <line num="60" count="4" type="stmt"/>
+      <line num="62" count="4" type="stmt"/>
+      <line num="63" count="52" type="stmt"/>
+      <line num="64" count="8" type="stmt"/>
+      <line num="65" count="8" type="stmt"/>
+      <line num="69" count="4" type="stmt"/>
+      <line num="72" count="1" type="stmt"/>
+    </file>
+  </project>
+</coverage>
