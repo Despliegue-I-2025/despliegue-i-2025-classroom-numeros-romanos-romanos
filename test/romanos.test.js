@@ -1,4 +1,4 @@
-const { romanoAArabico, arabicoARomano } = require("../api/romanos");
+const { romanoAArabico, arabicoARomano } = require("../romanos");
 
 describe("romanoAArabico", () => {
   test("convierte números simples", () => {

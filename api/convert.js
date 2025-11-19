@@ -1,4 +1,4 @@
-const { romanoAArabico, arabicoARomano } = require('./romanos');
+const { romanoAArabico, arabicoARomano } = require('../romanos');
 
 export default function handler(req, res) {
   const { tipo, valor } = req.query;
