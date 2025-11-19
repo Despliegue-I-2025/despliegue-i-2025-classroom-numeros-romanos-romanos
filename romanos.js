@@ -1,48 +1,75 @@
-﻿const express = require('express');
-const app = express();
-const PORT = process.env.PORT || 3000;
+﻿// Mapeo de valores romanos individuales
+const valoresRomanos = {
+  I: 1,
+  V: 5,
+  X: 10,
+  L: 50,
+  C: 100,
+  D: 500,
+  M: 1000
+};
 
-// Romanos a Arabigos
-app.get('/r2a', (req, res) => {
-  const romanNumeral = req.query.roman;
-  if (!romanNumeral) {
-    return res.status(400).json({ error: 'Parametro roman requerido.' });
+// Convertir romano → arábico
+function romanoAArabico(romano) {
+  if (!romano || typeof romano !== "string") {
+    throw new Error("Entrada inválida");
   }
 
-  const arabicNumber = romanToArabic(romanNumeral);
-  if (arabicNumber === null) {
-    return res.status(400).json({ error: 'Numero romano invalido.' });
+  romano = romano.toUpperCase();
+
+  let total = 0;
+  let anterior = 0;
+
+  for (let i = romano.length - 1; i >= 0; i--) {
+    const valor = valoresRomanos[romano[i]];
+    if (!valor) throw new Error("Número romano inválido");
+
+    if (valor < anterior) {
+      total -= valor;
+    } else {
+      total += valor;
+      anterior = valor;
+    }
   }
 
-  return res.json({ arabic: arabicNumber });
-});
-
-// Arabigos a Romanos
-app.get('/a2r', (req, res) => {
-  const arabicNumber = parseInt(req.query.arabic, 10);
-  if (isNaN(arabicNumber)) {
-    return res.status(400).json({ error: 'Parametro arabic requerido.' });
-  }
-
-  const romanNumeral = arabicToRoman(arabicNumber);
-  if (romanNumeral === null) {
-    return res.status(400).json({ error: 'Numero arabico invalido.' });
-  }
-
-  return res.json({ roman: romanNumeral });
-});
-
-function romanToArabic(roman) {
+  return total;
 }
 
-function arabicToRoman(arabic) {
+// Convertir arábico → romano
+function arabicoARomano(numero) {
+  if (typeof numero !== "number" || numero <= 0 || numero >= 4000) {
+    throw new Error("Número fuera de rango (1 - 3999)");
+  }
+
+  const valores = [
+    { valor: 1000, simbolo: "M" },
+    { valor: 900, simbolo: "CM" },
+    { valor: 500, simbolo: "D" },
+    { valor: 400, simbolo: "CD" },
+    { valor: 100, simbolo: "C" },
+    { valor: 90, simbolo: "XC" },
+    { valor: 50, simbolo: "L" },
+    { valor: 40, simbolo: "XL" },
+    { valor: 10, simbolo: "X" },
+    { valor: 9, simbolo: "IX" },
+    { valor: 5, simbolo: "V" },
+    { valor: 4, simbolo: "IV" },
+    { valor: 1, simbolo: "I" }
+  ];
+
+  let resultado = "";
+
+  for (const item of valores) {
+    while (numero >= item.valor) {
+      resultado += item.simbolo;
+      numero -= item.valor;
+    }
+  }
+
+  return resultado;
 }
 
-if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Servidor de tateti escuchando en el puerto ${PORT}`);
-  });
-}
-
-
-module.exports = { app, romanToArabic, arabicToRoman };
+module.exports = {
+  romanoAArabico,
+  arabicoARomano
+};
