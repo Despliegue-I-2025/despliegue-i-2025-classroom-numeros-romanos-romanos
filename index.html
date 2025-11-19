@@ -1,40 +1,47 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Conversor Romanos ↔ Arábicos</title>
+  <meta charset="UTF-8">
+  <title>Conversor de Números Romanos</title>
 </head>
 <body>
+  <h1>Conversor de Números Romanos</h1>
 
-<h1>Conversor de Números</h1>
+  <div>
+    <label>Romano → Arábico:</label>
+    <input id="romanoInput" type="text">
+    <button onclick="convertirRomano()">Convertir</button>
+    <p id="resultadoRomano"></p>
+  </div>
 
-<h2>Romano → Arábico</h2>
-<input id="romano" placeholder="Ej: XIV">
-<button onclick="convertirRomano()">Convertir</button>
-<p id="resultadoRomano"></p>
+  <div>
+    <label>Arábico → Romano:</label>
+    <input id="arabicoInput" type="number">
+    <button onclick="convertirArabico()">Convertir</button>
+    <p id="resultadoArabico"></p>
+  </div>
 
-<h2>Arábico → Romano</h2>
-<input id="arabico" type="number" placeholder="Ej: 2024">
-<button onclick="convertirArabico()">Convertir</button>
-<p id="resultadoArabico"></p>
+  <script src="romanos.js"></script>
+  <script>
+    function convertirRomano() {
+      const valor = document.getElementById("romanoInput").value;
+      try {
+        const resultado = window.romanoAArabico(valor);
+        document.getElementById("resultadoRomano").textContent = resultado;
+      } catch (e) {
+        document.getElementById("resultadoRomano").textContent = e.message;
+      }
+    }
 
-<script>
-async function convertirRomano() {
-    const valor = document.getElementById("romano").value;
-    const res = await fetch(`/api/romano?valor=${valor}`);
-    const data = await res.json();
-    document.getElementById("resultadoRomano").textContent =
-      data.resultado || data.error;
-}
-
-async function convertirArabico() {
-    const valor = document.getElementById("arabico").value;
-    const res = await fetch(`/api/arabico?valor=${valor}`);
-    const data = await res.json();
-    document.getElementById("resultadoArabico").textContent =
-      data.resultado || data.error;
-}
-</script>
-
+    function convertirArabico() {
+      const valor = parseInt(document.getElementById("arabicoInput").value);
+      try {
+        const resultado = window.arabicoARomano(valor);
+        document.getElementById("resultadoArabico").textContent = resultado;
+      } catch (e) {
+        document.getElementById("resultadoArabico").textContent = e.message;
+      }
+    }
+  </script>
 </body>
 </html>
