@@ -1,21 +1,20 @@
 {
-  "name": "tateti-random",
+  "name": "convertidor-numeros-romanos",
   "version": "1.0.0",
-  "main": "tateti-random.js",
+  "description": "API para convertir números normales a romanos y viceversa",
+  "main": "server.js",
   "scripts": {
-    "start": "node tateti-random.js",
-    "test": "jest"
+    "start": "node server.js",
+    "test": "jest --coverage"
   },
+  "keywords": ["romanos", "convertidor", "api", "node", "express"],
+  "author": "",
+  "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2"
+    "express": "^5.1.0",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
     "jest": "^29.7.0"
-  },
-  "jest": {
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      "/.vercel/"
-    ]
   }
 }
